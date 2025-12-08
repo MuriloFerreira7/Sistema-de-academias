@@ -11,22 +11,6 @@ MySQL
 
 MySQL Workbench (SGBD utilizado no desenvolvimento)
 
-Estrutura do Projeto
-academias/
-└── src/
-├── main/
-│ ├── java/academias/
-│ │ ├── controller/
-│ │ ├── model/
-│ │ ├── view/
-│ │ │ └── Main.java
-│ │ └── ...
-│ └── resources/
-│ ├── diagrama_de_classes.png (ou .jpg)
-│ ├── requisitos.pdf
-│ ├── casos_de_uso.pdf
-│ └── modelo.sql
-
 Descrição dos principais arquivos
 
 Main.java (em academias/src/main/java/academias/view): ponto de entrada da aplicação. Controla menus e navegação entre opções. Chama o CRUD.java.
@@ -57,4 +41,5 @@ Navegue até academias/src/main/java/academias/view/Main.java.
 Execute Main.java para iniciar o sistema.
 
 Objetivo Geral
+
 Fornecer uma ferramenta simples, funcional e organizada para o gerenciamento de academias, reunindo em um único ambiente as funcionalidades principais para cadastro, consulta e controle, sem exigir acesso direto ao SGBD e garantindo consistência entre unidades da rede.
