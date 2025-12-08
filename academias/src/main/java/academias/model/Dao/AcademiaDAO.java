@@ -17,9 +17,21 @@ public class AcademiaDAO {
         this.conn = ConnectionFactory.getConnection();
     }
 
+    public void atualizarNomeAcademia(int id, String novoNome) {
+        String sql = "UPDATE academia SET nome = ? WHERE id = ?";
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, novoNome);
+            stmt.setInt(2, id);
+            stmt.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("Erro ao atualizar nome da academia: " + e.getMessage());
+        }
+    }
+
     public void removerAcademia(int id) throws SQLException {
         String sql = "delete from academia where id = ?";
-        try(PreparedStatement stmt = conn.prepareStatement(sql)) {
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         }
@@ -33,7 +45,7 @@ public class AcademiaDAO {
             stmt.setString(3, academia.getHorarioDeFuncionamento());
             stmt.executeUpdate();
 
-            try(ResultSet rs = stmt.getGeneratedKeys()) {
+            try (ResultSet rs = stmt.getGeneratedKeys()) {
                 if (rs.next()) {
                     academia.setId(rs.getInt(1));
                 }
@@ -43,12 +55,12 @@ public class AcademiaDAO {
         }
     }
 
-    public ArrayList<Academia> listarAcademias() throws SQLException{
+    public ArrayList<Academia> listarAcademias() throws SQLException {
         ArrayList<Academia> academias = new ArrayList<>();
         String sql = "select * from academia";
-        try (PreparedStatement stmt = conn.prepareStatement(sql)){
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
             ResultSet rs = stmt.executeQuery();
-            while(rs.next()) {
+            while (rs.next()) {
                 academias.add(mapearAcademia(rs));
             }
         }

@@ -17,6 +17,18 @@ public class ExercicioDAO {
         this.conn = ConnectionFactory.getConnection();
     }
 
+    public void atualizarConjuntoMuscularAlvo(int idExercicio, String novoConjunto) {
+    String sql = "UPDATE exercicio SET conjuntoMuscularAlvo = ? WHERE id = ?";
+
+    try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+        stmt.setString(1, novoConjunto);
+        stmt.setInt(2, idExercicio);
+        stmt.executeUpdate();
+    } catch (SQLException e) {
+        throw new RuntimeException("Erro ao atualizar conjunto muscular alvo: " + e.getMessage());
+    }
+}
+
     public void removerExercicio(int id_exercicio) throws SQLException {
         String sql = "delete from exercicio where id = ?";
         try(PreparedStatement stmt = conn.prepareStatement(sql)) {
