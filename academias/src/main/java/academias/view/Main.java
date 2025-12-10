@@ -1,9 +1,10 @@
 package academias.view;
 
-import java.util.ArrayList;
 import java.util.Scanner;
 
-import academias.model.*;
+import academias.model.Academia;
+import academias.model.Aluno;
+import academias.model.Area;
 
 public class Main {
     final static Scanner LER = new Scanner(System.in);

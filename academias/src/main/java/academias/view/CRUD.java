@@ -1,13 +1,22 @@
 package academias.view;
 
-import java.io.ObjectInputStream;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import academias.controller.AcademiaController;
+import academias.controller.Academia_AlunoController;
+import academias.controller.Academia_AreaController;
+import academias.controller.Academia_FuncionarioController;
+import academias.controller.AdvertenciaController;
+import academias.controller.AlunoController;
+import academias.controller.AreaController;
+import academias.controller.Area_ExercicioController;
+import academias.controller.AvaliacaoFisicaController;
+import academias.controller.ExercicioController;
+import academias.controller.FuncionarioController;
 import academias.model.Academia;
-import academias.model.Aluno;
-import academias.controller.*;
 import academias.model.Advertencia;
+import academias.model.Aluno;
 import academias.model.Area;
 import academias.model.AvaliacaoFisica;
 import academias.model.Exercicio;
@@ -466,6 +475,7 @@ public class CRUD {
             System.out.printf("%d - id: %d | nome: %s | endereco: %s | horario de funcionamento: %s\n", (i + 1), academias.get(i).getId(), academias.get(i).getNome(), academias.get(i).getEndereco(), academias.get(i).getHorarioDeFuncionamento());
         }
         LER.nextLine();
+        LER.nextLine();
         limparTela();
     }
 
@@ -486,6 +496,7 @@ public class CRUD {
             );
         }
         LER.nextLine();
+        LER.nextLine();
         limparTela();
     }
 
@@ -505,6 +516,7 @@ public class CRUD {
                     ex.getNivelDedificuldade()
             );
         }
+        LER.nextLine();
         LER.nextLine();
         limparTela();
     }
@@ -532,6 +544,7 @@ public class CRUD {
             );
         }
         LER.nextLine();
+        LER.nextLine();
         limparTela();
     }
 
@@ -543,7 +556,7 @@ public class CRUD {
         for (int i = 0; i < avaliacaoFisicas.size(); i++) {
             av = avaliacaoFisicas.get(i);
             System.out.printf(
-                    "%d - ID: %d | Altura: %s | Peso: %s | Gord%%: %s | Wells: %s | BE: %s | BD: %s | PE: %s | PD: %s | Cintura: %s | Abdômen: %s | Busto: %s | Pescoço: %s%n",
+                    "%d - ID: %d | Altura: %s | Peso: %s | Gord%%: %s | Wells: %s | BraçoE: %s | BraçoD: %s | PernaE: %s | PernaD: %s | Cintura: %s | Abdômen: %s | Busto: %s | Pescoço: %s%n",
                     i + 1,
                     av.getId(),
                     av.getAltura(),
@@ -560,6 +573,7 @@ public class CRUD {
                     av.getPescoco()
             );
         }
+        LER.nextLine();
         LER.nextLine();
     }
 
@@ -579,6 +593,7 @@ public class CRUD {
                     adv.getData()
             );
         }
+        LER.nextLine();
         LER.nextLine();
         limparTela();
     }
@@ -605,6 +620,7 @@ public class CRUD {
             );
         }
         LER.nextLine();
+        LER.nextLine();
         limparTela();
     }
 
@@ -623,6 +639,7 @@ public class CRUD {
             );
         }
         LER.nextLine();
+        LER.nextLine();
         limparTela();
     }
 
@@ -640,6 +657,7 @@ public class CRUD {
                     a.getNome()
             );
         }
+        LER.nextLine();
         LER.nextLine();
         limparTela();
     }
@@ -666,6 +684,7 @@ public class CRUD {
                     f.getNecessidadeEspecial()
             );
         }
+        LER.nextLine();
         LER.nextLine();
         limparTela();
     }
